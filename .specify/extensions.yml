@@ -1,0 +1,8 @@
+hooks:
+  before_specify:
+    - extension: git
+      command: speckit.git.feature
+      enabled: true
+      optional: false
+      priority: 10
+      description: Create feature branch before specification
