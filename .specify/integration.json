@@ -1,0 +1,17 @@
+{
+  "integration": "copilot",
+  "version": "1.5.0",
+  "installed_integrations": [
+    "copilot"
+  ],
+  "integration_state_schema": 1,
+  "default_integration": "copilot",
+  "integration_settings": {
+    "copilot": {
+      "script": "ps",
+      "options": {
+        "skills": true
+      }
+    }
+  }
+}
