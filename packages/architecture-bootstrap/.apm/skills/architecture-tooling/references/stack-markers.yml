@@ -1,0 +1,28 @@
+stacks:
+  dotnet:
+    project: ["*.csproj", "*.fsproj", "*.vbproj", "*.sln", "*.slnx"]
+    source: ["*.cs", "*.fs", "*.vb"]
+    adapter: dotnet-architecture-evidence
+  typescript:
+    project: ["tsconfig.json"]
+    source: ["*.ts", "*.tsx"]
+  javascript:
+    project: ["package.json"]
+    source: ["*.js", "*.jsx", "*.mjs", "*.cjs"]
+  java:
+    project: ["pom.xml", "build.gradle", "build.gradle.kts"]
+    source: ["*.java"]
+  python:
+    project: ["pyproject.toml", "setup.py"]
+    source: ["*.py"]
+excludeDirectories:
+  - .git
+  - .agents
+  - .apm
+  - .apm-local
+  - apm_modules
+  - node_modules
+  - bin
+  - obj
+  - generated
+  - .venv

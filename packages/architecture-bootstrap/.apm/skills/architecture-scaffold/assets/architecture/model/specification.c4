@@ -1,0 +1,397 @@
+/*
+ * ============================================================================
+ * Enterprise DDD / CQRS / Clean Architecture Specification (language neutral)
+ * ============================================================================
+ * Authoritative vocabulary for C1-C3 structural models and dynamic flows.
+ * One owner: this file is the package template. A consuming repository must not
+ * change it; the scaffold reports any difference as a vocabulary fork.
+ *
+ * REQUIRED METADATA CONTRACT (checked by verify-c4-model.mjs). Empty lists are never
+ * written, and a key with no value is omitted.
+ *
+ *   On every C3 element (`#c3`, except kind `layer`):
+ *     artifact      'orders-api'                      // Artifact name (assembly, JAR, distribution)
+ *     module        'Acme.Orders.Application'         // Namespace / package / module path; '<entry>' for entry-point code
+ *     layer         'domain | application | infrastructure | presentation | contracts' (omit for unclassified)
+ *     classificationStatus 'classified | ambiguous | unclassified'
+ *     classificationAlternatives ['kind:layer']       // ambiguous classifications only
+ *     classificationDecidedBy 'person'                 // only for recorded human decisions
+ *     classificationDecidedAt '2026-12-12T10:30:00Z'  // only for recorded human decisions
+ *     buildUnit     'orders-api-1a2b3c4d'             // Build unit ID from the scope record
+ *     gateIds       ['FF-BOUNDARY-001']               // Registered IDs only (architecture/governance/traceability.yml) ...
+ *     gateCoverage  'none'                            // ... or this, when no registered gate applies. Never both.
+ *     optional: typeCount '8', roles ['endpoint'], integrations ['orm']
+ *
+ *   On a container:   deployable 'orders-api', buildUnits ['orders-api-1a2b3c4d']
+ *   On a library:     buildUnits ['shared-domain-5e6f7a8b']
+ *   On a system:      systemId 'orders'                 // From systems[] in the scope record
+ *   On externalSystem: ownershipEvidence 'cited evidence that a third party runs it'
+ *
+ *   On a code relationship:    referenceCount '3', samples ['Source -> Target']   (verbatim from evidence)
+ *   On a runtime relationship: joinId, evidence [...], environments [...], configKeys [...],
+ *                              condition (optional), endpoint (only for high endpoint confidence)
+ *   On a marked relationship: rule 'CA-1', principleId, sourcePath, sourceLocator, enforcedBy, referenceCount, samples
+ *
+ *   Optional on any element: mutability 'locked | agent-owned', l4Diagram 'model/l4/<name>.puml'
+ * ============================================================================
+ */
+
+specification {
+
+  // --------------------------------------------------------------------------
+  // 1. Governance, C4 Level, Layer & CQRS Tags
+  // --------------------------------------------------------------------------
+
+  // C4 hierarchy markers (auto-applied to element kinds below)
+  tag c1
+  tag c2
+  tag c3
+
+  // Governance & repository immutability boundaries
+  tag locked          // Protected by Branch Policy / CODEOWNERS (Contracts, Arch, Platform Infra)
+  tag agent-owned     // Safe implementation surface for coding agents
+  tag external        // Owned outside this system, per the cited `ownershipEvidence` metadata
+  tag deprecated      // Scheduled for removal; no new incoming dependencies allowed
+  tag tech-debt       // Marks a legacyBypass edge that violates Clean Architecture / CQRS rules
+
+  // Runtime reconciliation markers
+  tag needs-verification  // requests / publishes / subscribes whose join is fairly-high: a person should confirm it
+  tag conditional         // The interaction exists only under a feature flag or configuration condition (`condition` metadata)
+
+  // Clean Architecture / Onion layer tags
+  tag ddd-contracts
+  tag ddd-domain
+  tag ddd-application
+  tag ddd-infrastructure
+  tag ddd-presentation
+
+  // CQRS & runtime NFR markers
+  tag cqrs-write
+  tag cqrs-read
+  tag idempotent      // Must implement the idempotency pipeline
+  tag transactional   // Executes inside an explicit DB/Outbox transaction boundary
+
+  // --------------------------------------------------------------------------
+  // 2. C1 - System Context Elements
+  // --------------------------------------------------------------------------
+
+  element actor {
+    #c1
+    notation 'Human Persona / Role'
+    style {
+      shape person
+      color slate
+    }
+  }
+
+  element softwareSystem {
+    #c1
+    notation 'Software System'
+    style {
+      shape rectangle
+      color primary
+    }
+  }
+
+  // Outside the analysis scope, and a third party runs it (cited in `ownershipEvidence`).
+  element externalSystem {
+    #c1 #external
+    notation 'External System'
+    style {
+      shape rectangle
+      color muted
+      border dashed
+    }
+  }
+
+  // Outside the analysis scope, with no claim about who owns it.
+  element remoteSystem {
+    #c1
+    notation 'Remote System (outside the analysis scope)'
+    style {
+      shape rectangle
+      color slate
+      border dotted
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 3. C2 - Containers, Libraries, Bounded Contexts & Platform Infrastructure
+  // --------------------------------------------------------------------------
+
+  element boundedContext {
+    #c2
+    notation 'DDD Bounded Context'
+    style {
+      shape rectangle
+      color indigo
+      border dashed
+      opacity 15%
+    }
+  }
+
+  // A deployable: something that runs on its own, in any language.
+  element container {
+    #c2
+    notation 'Deployable Container'
+    style {
+      shape rectangle
+      color blue
+    }
+  }
+
+  // Shared code compiled into deployables. Never a deployable itself; holds C3 components.
+  element library {
+    #c2
+    notation 'Shared Library (built into deployables)'
+    style {
+      shape rectangle
+      color sky
+      border dashed
+    }
+  }
+
+  element database {
+    #c2 #ddd-infrastructure
+    notation 'Persistence Store'
+    style {
+      shape cylinder
+      color slate
+    }
+  }
+
+  element cache {
+    #c2 #ddd-infrastructure
+    notation 'Distributed Cache'
+    style {
+      shape storage
+      color sky
+    }
+  }
+
+  element messageBroker {
+    #c2 #ddd-infrastructure
+    notation 'Message Broker / Topic / Queue'
+    style {
+      shape queue
+      color amber
+    }
+  }
+
+  element blobStorage {
+    #c2 #ddd-infrastructure
+    notation 'Object / Blob Storage'
+    style {
+      shape bucket
+      color slate
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 4. C3 - Clean Architecture Layers, Contracts & DDD/CQRS Components
+  // --------------------------------------------------------------------------
+
+  element layer {
+    #c3
+    notation 'Architectural Layer / Project Boundary'
+    style {
+      shape rectangle
+      color secondary
+      border dashed
+      opacity 10%
+    }
+  }
+
+  element unclassified {
+    #c3
+    notation 'Unclassified Component'
+    style {
+      shape component
+      color slate
+    }
+  }
+
+  element contracts {
+    #c3 #locked #ddd-contracts
+    notation 'Locked Contracts (DTOs, Events, Interfaces, FSMs)'
+    style {
+      shape document
+      color red
+      border solid
+    }
+  }
+
+  element endpoint {
+    #c3 #ddd-presentation
+    notation 'API Endpoint / Function Trigger / Composition Root'
+    style {
+      shape component
+      color sky
+    }
+  }
+
+  element commandHandler {
+    #c3 #ddd-application #cqrs-write
+    notation 'CQRS Command Handler (Write Side)'
+    style {
+      shape component
+      color blue
+    }
+  }
+
+  element queryHandler {
+    #c3 #ddd-application #cqrs-read
+    notation 'CQRS Query Handler (Read Side)'
+    style {
+      shape component
+      color green
+    }
+  }
+
+  element eventHandler {
+    #c3 #ddd-application
+    notation 'Domain / Integration Event Handler'
+    style {
+      shape component
+      color amber
+    }
+  }
+
+  element pipelineBehavior {
+    #c3 #ddd-application
+    notation 'Cross-Cutting Pipeline Behavior (Validation, Idempotency, Telemetry)'
+    style {
+      shape component
+      color indigo
+    }
+  }
+
+  element domainService {
+    #c3 #ddd-domain
+    notation 'Domain Service / Aggregate Coordinator / State Machine'
+    style {
+      shape component
+      color primary
+    }
+  }
+
+  element port {
+    #c3 #ddd-application
+    notation 'Port (Inbound / Outbound Abstraction Interface)'
+    style {
+      shape rectangle
+      color indigo
+      border dotted
+    }
+  }
+
+  element adapter {
+    #c3 #ddd-infrastructure
+    notation 'Adapter (Concrete External / Platform Implementation)'
+    style {
+      shape component
+      color slate
+    }
+  }
+
+  element repository {
+    #c3 #ddd-infrastructure
+    notation 'Repository (Aggregate Persistence)'
+    style {
+      shape component
+      color slate
+    }
+  }
+
+  element outbox {
+    #c3 #ddd-infrastructure #transactional
+    notation 'Transactional Outbox / Event Dispatcher'
+    style {
+      shape queue
+      color amber
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 5. Typed Relationships (Compiled Dependency & Runtime Semantics)
+  // --------------------------------------------------------------------------
+
+  // Synchronous request and response over the network (HTTP, gRPC). `technology` carries the protocol.
+  relationship requests {
+    notation 'Network Request (Synchronous)'
+    color primary
+    line solid
+    head vee
+  }
+
+  // In-process synchronous call only. Network interactions use `requests`.
+  relationship calls {
+    notation 'In-Process Call'
+    color primary
+    line solid
+    head normal
+  }
+
+  // CQRS command or query dispatch from entry point into Application layer
+  relationship dispatches {
+    notation 'Dispatches Command / Query'
+    color blue
+    line solid
+    head vee
+  }
+
+  // Interface realization: Adapter/Repository implements a Port or Contract
+  relationship implements {
+    notation 'Implements Port / Contract'
+    color indigo
+    line dashed
+    head onormal
+  }
+
+  // Compile-time dependency (project, module or package reference)
+  relationship dependsOn {
+    notation 'Compile-Time Dependency'
+    color gray
+    line dashed
+    head open
+  }
+
+  // Asynchronous event publication (Domain Event -> Outbox -> Message Broker)
+  relationship publishes {
+    notation 'Publishes Event (Async)'
+    color amber
+    line dotted
+    head vee
+  }
+
+  // Asynchronous event consumption / subscription
+  relationship subscribes {
+    notation 'Subscribes to Event (Async)'
+    color amber
+    line dotted
+    head normal
+  }
+
+  // Read-only data access (allowed for queryHandler & repository)
+  relationship reads {
+    notation 'Reads State (Read-Only)'
+    color green
+    line solid
+    head open
+  }
+
+  // Mutating persistence access (FORBIDDEN from queryHandler; enforced in CI)
+  relationship writes {
+    notation 'Mutates State (Write)'
+    color red
+    line solid
+    head normal
+  }
+
+  // Technical debt: where existing code bypasses the intended architecture
+  relationship legacyBypass {
+    notation 'TechDebt: Legacy Bypass'
+    color red
+    line dotted
+  }
+}

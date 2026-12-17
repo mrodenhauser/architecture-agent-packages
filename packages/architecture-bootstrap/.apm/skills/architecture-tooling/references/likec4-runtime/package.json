@@ -1,0 +1,11 @@
+{
+  "name": "architecture-bootstrap-likec4-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.3"
+  },
+  "dependencies": {
+    "likec4": "1.61.1"
+  }
+}

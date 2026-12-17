@@ -1,0 +1,20 @@
+{
+  "$schema": "https://likec4.dev/schemas/config.json",
+  "name": "{{PROJECT_NAME}}",
+  "title": "{{PROJECT_TITLE}}",
+  "contactPerson": "{{CONTACT}}",
+  "metadata": {
+    "owner": "{{OWNER}}"
+  },
+  "exclude": [
+    "generated/**",
+    "baseline/**",
+    "model/l4/**",
+    "flows/l4/**",
+    "adrs/**",
+    "guides/**",
+    "governance/**",
+    "patterns/**",
+    "**/node_modules/**"
+  ]
+}

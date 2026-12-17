@@ -1,0 +1,45 @@
+# Fitness-function registry referenced by `gateIds` metadata on C3 elements (see model/specification.c4).
+# Each gate must name the diagram/view whose boundary it enforces and the tests that own it.
+# A gate ID may be used in the model only after it is registered here; never invent IDs.
+#
+# A component that no registered gate covers declares that explicitly with `gateCoverage 'none'`
+# instead of listing gates. Empty lists are never written, anywhere: omit the key.
+# A violation (`legacyBypass`) names the gate that enforces its rule in `enforcedBy`, or states `'none'`;
+# 'none' is reported as a governance gap, never hidden.
+#
+# fitnessFunctions:
+#   FF-BOUNDARY-001:
+#     title: Domain has no infrastructure dependencies
+#     view: c2-containers
+#     ownerTests:
+#       - tests/MyProduct.Architecture.Tests/DependencyDirection/DomainIsolationTests.cs
+#     status: enforced   # enforced | planned | waived
+#     guideRuleIds: [GR-DOMAIN-ISOLATION]
+#
+# A person records adopted guide rules against confirmed principles; existing prose guides need no format changes.
+# Use actual IDs and gate entries, never the example IDs above or below unless they exist in this repository.
+# guideRules:
+#   GR-DOMAIN-ISOLATION:
+#     principleId: PR-DOMAIN
+#     guideSource: { path: architecture/guides/domain.md, locator: '#dependencies' }
+#     ruleIds: [CA-1]
+#     feasible: true
+#     authorized: true
+#     signalIds: [FF-BOUNDARY-001]
+# Record both directions. Only an authorized, feasible rule with a confirmed, fresh, validly scoped principle and a
+# registered, enforced gate with owning tests is reported enforced. Violation claims also require the matching rule ID in
+# ruleIds. Missing or unapproved coverage is a governance gap.
+# Strongly recommend opting in to feasible enforcement, but do not generate or run fitness functions.
+#
+# If the repository already keeps gate IDs elsewhere, do not duplicate them. Point to that registry with a comment line
+# whose text is the word gate-registry, a colon and the path (for example: gate-registry then docs/diagrams/traceability.yml),
+# placed at the start of its own comment line; the verifier reads it.
+fitnessFunctions: {}
+
+guideRules: {}
+
+# Runtime/interaction checks that are verified by tests but are not structural gates.
+interactionChecks: {}
+
+# The accepted baseline (architecture/baseline/) is recorded by arch-baseline; drift against it is checked by check-drift.mjs.
+# Do not list drift findings here: they live in architecture/generated/drift/findings.json and are acknowledged only through an ADR.

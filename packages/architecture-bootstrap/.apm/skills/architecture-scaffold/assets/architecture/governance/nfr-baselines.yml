@@ -1,0 +1,12 @@
+# Non-functional baselines referenced from ADRs, flows and fitness functions.
+# Record measured or agreed targets only; leave a key absent rather than guessing a number.
+#
+# latency:
+#   api-p95-ms: 250
+# retry:
+#   default-policy: none
+# idempotency:
+#   required-for: [cqrs-write]
+# security:
+#   authn: entra-id
+baselines: {}

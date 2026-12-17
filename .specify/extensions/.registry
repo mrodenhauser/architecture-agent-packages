@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "extensions": {
+    "git": {
+      "version": "1.0.11",
+      "source": "local",
+      "manifest_hash": "sha256:da0f4de4eca2a3d48baac9480d92563f7162c98db452ac19443fddaee8b8b0fc",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {},
+      "registered_skills": [],
+      "installed_at": "2026-12-14T03:45:19.787848+00:00"
+    }
+  }
+}
